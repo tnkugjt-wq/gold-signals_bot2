@@ -1,0 +1,1 @@
+# gold-signals_bot2
