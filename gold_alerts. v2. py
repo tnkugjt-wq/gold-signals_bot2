@@ -1,0 +1,27 @@
+
+import os
+import requests
+import time
+
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
+
+def send_message(message):
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    data = {
+        "chat_id": CHAT_ID,
+        "text": message
+    }
+    response = requests.post(url, data=data)
+    print(response.text)
+
+def main():
+    send_message(
+        "🤖 Gold Signals Bot\n"
+        "تم تشغيل البوت بنجاح!\n"
+        "XAUUSD | M5 + M15\n"
+        "بانتظار تجهيز مصدر الأسعار والتحليل."
+    )
+
+if __name__ == "__main__":
+    main()
